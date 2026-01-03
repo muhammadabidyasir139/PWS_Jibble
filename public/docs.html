@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Jibble API Wrapper Documentation</title>
+    <style>
+      :root {
+        --primary-color: #2563eb;
+        --secondary-color: #1e40af;
+        --bg-color: #f8fafc;
+        --text-color: #1e293b;
+        --code-bg: #1e1e1e;
+        --code-text: #d4d4d4;
+        --border-color: #e2e8f0;
+      }
+
+      body {
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        line-height: 1.6;
+        color: var(--text-color);
+        background-color: var(--bg-color);
+        margin: 0;
+        padding: 0;
+      }
+
+      header {
+        background-color: white;
+        padding: 2rem 0;
+        box-shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1);
+        text-align: center;
+      }
+
+      header h1 {
+        margin: 0;
+        color: var(--primary-color);
+        font-size: 2.5rem;
+      }
+
+      header p {
+        color: #64748b;
+        font-size: 1.1rem;
+      }
+
+      .container {
+        max-width: 900px;
+        margin: 2rem auto;
+        padding: 0 1.5rem;
+      }
+
+      .endpoint-card {
+        background: white;
+        border-radius: 8px;
+        box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+        margin-bottom: 2rem;
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+      }
+
+      .endpoint-header {
+        padding: 1.5rem;
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .method {
+        font-weight: bold;
+        padding: 0.25rem 0.75rem;
+        border-radius: 4px;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+      }
+
+      .method.get {
+        background-color: #dbeafe;
+        color: #1e40af;
+      }
+      .method.post {
+        background-color: #dcfce7;
+        color: #166534;
+      }
+      .method.delete {
+        background-color: #fee2e2;
+        color: #991b1b;
+      }
+
+      .path {
+        font-family: "Consolas", "Monaco", monospace;
+        font-size: 1.1rem;
+        font-weight: 600;
+      }
+
+      .endpoint-body {
+        padding: 1.5rem;
+      }
+
+      .description {
+        margin-bottom: 1.5rem;
+        color: #475569;
+      }
+
+      .section-title {
+        font-weight: 600;
+        margin-bottom: 0.5rem;
+        color: #334155;
+        font-size: 0.95rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      pre {
+        background-color: var(--code-bg);
+        color: var(--code-text);
+        padding: 1rem;
+        border-radius: 6px;
+        overflow-x: auto;
+        font-family: "Consolas", "Monaco", monospace;
+        font-size: 0.9rem;
+        margin-top: 0;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 1.5rem;
+      }
+
+      th,
+      td {
+        text-align: left;
+        padding: 0.75rem;
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      th {
+        background-color: #f1f5f9;
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      .footer {
+        text-align: center;
+        padding: 2rem;
+        color: #94a3b8;
+        font-size: 0.9rem;
+      }
+
+      code {
+        background-color: #f1f5f9;
+        padding: 0.2rem 0.4rem;
+        border-radius: 4px;
+        font-family: "Consolas", "Monaco", monospace;
+        font-size: 0.9em;
+        color: #0f172a;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <h1>Jibble API Wrapper</h1>
+        <p>RESTful API Proxy Service for Jibble Workspace</p>
+      </div>
+    </header>
+
+    <div class="container">
+      <!-- PATCH /pws/updateMember/:memberId -->
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="method post">PATCH</span>
+          <span class="path">/pws/updateMember/:memberId</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="description">Edits an existing member’s data.</p>
+          <div class="section-title">Path Parameters</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Type</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>memberId</code></td>
+                <td>string (UUID)</td>
+                <td>The unique ID of the member</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="section-title">Request Body (JSON)</div>
+          <pre>
+{
+  "fullName": "Jesus Koch",
+  "preferredName": "Dashawn",
+  "email": "member1@example.com"
+}</pre
+          >
+          <div class="section-title">Example Request</div>
+          <pre>
+PATCH /pws/updateMember/5f9d33cb-8fac-49ee-9d10-135d12fce2b1</pre
+          >
+        </div>
+      </div>
+
+      <!-- PATCH /pws/archiveMember/:memberId -->
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="method post">PATCH</span>
+          <span class="path">/pws/archiveMember/:memberId</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="description">
+            Archives the specified member, deactivating their access without
+            permanently deleting their data.
+          </p>
+          <div class="section-title">Path Parameters</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Type</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>memberId</code></td>
+                <td>string (UUID)</td>
+                <td>The unique ID of the member</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="section-title">Example Request</div>
+          <pre>
+PATCH /pws/archiveMember/5908af19-f604-4625-a72b-814beadd6d74</pre
+          >
+        </div>
+      </div>
+
+      <!-- DELETE /pws/deleteMember/:memberId -->
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="method delete">DELETE</span>
+          <span class="path">/pws/deleteMember/:memberId</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="description">
+            Permanently deletes the specified member.
+            <strong>This action is irreversible.</strong>
+          </p>
+          <div class="section-title">Path Parameters</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Type</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>memberId</code></td>
+                <td>string (UUID)</td>
+                <td>The unique ID of the member</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="section-title">Example Request</div>
+          <pre>
+DELETE /pws/deleteMember/392be52e-e026-4d56-af69-94a12b2021ab</pre
+          >
+        </div>
+      </div>
+
+      <!-- PATCH /pws/assignPosition/:memberId -->
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="method post">PATCH</span>
+          <span class="path">/pws/assignPosition/:memberId</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="description">Assigns a Position to a Member.</p>
+          <div class="section-title">Path Parameters</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Type</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>memberId</code></td>
+                <td>string (UUID)</td>
+                <td>The unique ID of the member</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="section-title">Request Body (JSON)</div>
+          <pre>
+{
+  "positionId": "21c7e87b-e61b-48e6-a131-ba4d40c4a281"
+}</pre
+          >
+          <div class="section-title">Example Request</div>
+          <pre>
+PATCH /pws/assignPosition/49788523-1db7-45d5-bb9b-dbf84265bfcb</pre
+          >
+        </div>
+      </div>
+
+      <!-- GET /pws/getMembers -->
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="method get">GET</span>
+          <span class="path">/pws/getMembers</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="description">
+            Retrieves people associated with the organization. Supports OData
+            query parameters.
+          </p>
+          <div class="section-title">Query Parameters</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>$select</code></td>
+                <td>Fields to return (e.g., id,email,code,fullName)</td>
+              </tr>
+              <tr>
+                <td><code>$expand</code></td>
+                <td>Expand nested objects (e.g., group($select=id,name))</td>
+              </tr>
+              <tr>
+                <td><code>$filter</code></td>
+                <td>Filter by condition (e.g., role eq 'Member')</td>
+              </tr>
+              <tr>
+                <td><code>$count</code></td>
+                <td>Return count of filtered collection (true/false)</td>
+              </tr>
+              <tr>
+                <td><code>$top</code></td>
+                <td>Limit number of records</td>
+              </tr>
+              <tr>
+                <td><code>$skip</code></td>
+                <td>Skip number of records</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="section-title">Example Request</div>
+          <pre>
+GET /pws/getMembers?$select=id,email,fullName&$filter=role eq 'Member'&$top=5</pre
+          >
+        </div>
+      </div>
+
+      <!-- POST /pws/createMember -->
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="method post">POST</span>
+          <span class="path">/pws/createMember</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="description">
+            Creates a new member and optionally sends an invitation email.
+          </p>
+          <div class="section-title">Request Body (JSON)</div>
+          <pre>
+{
+  "email": "member@example.com",
+  "fullName": "John Doe",
+  "IPersonSetting/SendInviteEmail": true
+}</pre
+          >
+          <div class="section-title">Example Request</div>
+          <pre>POST /pws/createMember</pre>
+        </div>
+      </div>
+
+      <!-- GET /pws/getOrganizations -->
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="method get">GET</span>
+          <span class="path">/pws/getOrganizations</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="description">
+            Retrieve all the organizations for the authenticated user.
+          </p>
+          <div class="section-title">Example Request</div>
+          <pre>GET /pws/getOrganizations</pre>
+        </div>
+      </div>
+
+      <!-- GET /pws/getPositions -->
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="method get">GET</span>
+          <span class="path">/pws/getPositions</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="description">
+            Gets all available Positions in the Organization.
+          </p>
+          <div class="section-title">Example Request</div>
+          <pre>GET /pws/getPositions</pre>
+        </div>
+      </div>
+
+      <!-- POST /pws/createPosition -->
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="method post">POST</span>
+          <span class="path">/pws/createPosition</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="description">Creates new Position with provided name.</p>
+          <div class="section-title">Request Body (JSON)</div>
+          <pre>
+{
+  "name": "DevOps"
+}</pre
+          >
+          <div class="section-title">Example Request</div>
+          <pre>POST /pws/createPosition</pre>
+        </div>
+      </div>
+
+      <!-- PATCH /pws/updatePosition/:id -->
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="method post">PATCH</span>
+          <!-- Using post class for style, but label PATCH -->
+          <span class="path">/pws/updatePosition/:id</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="description">Edits Position details.</p>
+          <div class="section-title">Path Parameters</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Type</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>id</code></td>
+                <td>string (UUID)</td>
+                <td>The unique ID of the position to update</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="section-title">Request Body (JSON)</div>
+          <pre>
+{
+  "name": "Senior DevOps"
+}</pre
+          >
+          <div class="section-title">Example Request</div>
+          <pre>
+PATCH /pws/updatePosition/cec4255c-19c6-4827-8d70-1cbf96e680bb</pre
+          >
+        </div>
+      </div>
+
+      <!-- POST /pws/changePayPeriodStatus/:id -->
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="method post">POST</span>
+          <span class="path">/pws/changePayPeriodStatus/:id</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="description">Change the status of a specific Pay Period.</p>
+          <div class="section-title">Path Parameters</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Type</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>id</code></td>
+                <td>string (UUID)</td>
+                <td>The unique ID of the pay period</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="section-title">Request Body (JSON)</div>
+          <pre>
+{
+  "status": "Approved"  // Example status, adjust as needed
+}</pre
+          >
+          <div class="section-title">Example Request</div>
+          <pre>
+POST /pws/changePayPeriodStatus/65932a75-52ed-435b-8388-e6596b26a63a</pre
+          >
+        </div>
+      </div>
+
+      <!-- GET /pws/getRoles -->
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="method get">GET</span>
+          <span class="path">/pws/getRoles</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="description">
+            List available roles (Admin, Manager, Member) to be set for members.
+          </p>
+          <div class="section-title">Example Request</div>
+          <pre>GET /pws/getRoles</pre>
+        </div>
+      </div>
+
+      <!-- PATCH /pws/changeUserRole/:userId -->
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="method post">PATCH</span>
+          <span class="path">/pws/changeUserRole/:userId</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="description">Changes a member's role.</p>
+          <div class="section-title">Path Parameters</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Type</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>userId</code></td>
+                <td>string (UUID)</td>
+                <td>The unique ID of the user (member)</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="section-title">Request Body (JSON)</div>
+          <pre>
+{
+  "roleId": "3cbe94ae-32d5-4ace-0258-84819eb08c98"
+}</pre
+          >
+          <div class="section-title">Example Request</div>
+          <pre>
+PATCH /pws/changeUserRole/9d9d7822-4e54-4c3e-86b0-4c5e08468760</pre
+          >
+        </div>
+      </div>
+
+      <!-- GET /pws/getLocations -->
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="method get">GET</span>
+          <span class="path">/pws/getLocations</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="description">
+            Retrieves a list of locations, excluding archived ones by default.
+          </p>
+          <div class="section-title">Query Parameters (Optional)</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Type</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>$filter</code></td>
+                <td>string</td>
+                <td>
+                  Filter expression (e.g., <code>status ne 'Archived'</code>)
+                </td>
+              </tr>
+              <tr>
+                <td><code>$select</code></td>
+                <td>string</td>
+                <td>Comma-separated list of properties to select</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="section-title">Example Request</div>
+          <pre>GET /pws/getLocations</pre>
+        </div>
+      </div>
+
+      <!-- POST /pws/createLocation -->
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="method post">POST</span>
+          <span class="path">/pws/createLocation</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="description">Creates a new location.</p>
+          <div class="section-title">Request Body (JSON)</div>
+          <pre>
+{
+  "name": "NewLocation - 64",
+  "address": "Main Street, Your County, Anytown, Elm street",
+  "geoFence": {
+    "radius": 100,
+    "units": "Meters"
+  },
+  "coordinates": {
+    "latitude": 42,
+    "longitude": -13.50
+  }
+}</pre
+          >
+          <div class="section-title">Example Request</div>
+          <pre>POST /pws/createLocation</pre>
+        </div>
+      </div>
+
+      <!-- PATCH /pws/updateLocation/:locationId -->
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="method post">PATCH</span>
+          <span class="path">/pws/updateLocation/:locationId</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="description">
+            Updates an existing location. All fields are optional.
+          </p>
+          <div class="section-title">Path Parameters</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Type</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>locationId</code></td>
+                <td>string (UUID)</td>
+                <td>The unique ID of the location</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="section-title">Request Body (JSON)</div>
+          <pre>
+{
+  "name": "Arbat Street",
+  "address": "Arbat St, Moskva, Russia",
+  "status": "Active",
+  "geoFence": {
+    "radius": 50.0,
+    "units": "Meters"
+  },
+  "coordinates": {
+    "latitude": 55.7493833,
+    "longitude": 37.5911519
+  }
+}</pre
+          >
+          <div class="section-title">Example Request</div>
+          <pre>
+PATCH /pws/updateLocation/8166aa51-5f97-4bc0-abba-3cafbe762af4</pre
+          >
+        </div>
+      </div>
+
+      <!-- DELETE /pws/deleteLocation/:locationId -->
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="method delete">DELETE</span>
+          <span class="path">/pws/deleteLocation/:locationId</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="description">Deletes a location.</p>
+          <div class="section-title">Path Parameters</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Type</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>locationId</code></td>
+                <td>string (UUID)</td>
+                <td>The unique ID of the location to delete</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="section-title">Example Request</div>
+          <pre>
+DELETE /pws/deleteLocation/8166aa51-5f97-4bc0-abba-3cafbe762af4</pre
+          >
+        </div>
+      </div>
+
+      <!-- GET /pws/getSchedules -->
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="method get">GET</span>
+          <span class="path">/pws/getSchedules</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="description">Get the Schedules of an organization.</p>
+          <div class="section-title">Example Request</div>
+          <pre>GET /pws/getSchedules</pre>
+        </div>
+      </div>
+
+      <!-- POST /pws/createSchedule -->
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="method post">POST</span>
+          <span class="path">/pws/createSchedule</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="description">Create a Schedule Object.</p>
+          <div class="section-title">Request Body (JSON)</div>
+          <pre>
+{
+  "name": "Just new schedule",
+  "workArrangement": "Fixed",
+  "breaksType": "Unpaid"
+}</pre
+          >
+          <div class="section-title">Example Request</div>
+          <pre>POST /pws/createSchedule</pre>
+        </div>
+      </div>
+
+      <!-- PATCH /pws/updateSchedule/:scheduleId -->
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="method post">PATCH</span>
+          <span class="path">/pws/updateSchedule/:scheduleId</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="description">Updates a Schedule.</p>
+          <div class="section-title">Path Parameters</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Type</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>scheduleId</code></td>
+                <td>string (UUID)</td>
+                <td>The unique ID of the schedule</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="section-title">Request Body (JSON)</div>
+          <pre>
+{
+  "name": "Stanton - Stehr - Schedule"
+}</pre
+          >
+          <div class="section-title">Example Request</div>
+          <pre>
+PATCH /pws/updateSchedule/8166aa51-5f97-4bc0-abba-3cafbe762af4</pre
+          >
+        </div>
+      </div>
+
+      <!-- GET /pws/getHolidays -->
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="method get">GET</span>
+          <span class="path">/pws/getHolidays</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="description">
+            Retrieve a list of holidays based on optional filters.
+          </p>
+
+          <div class="section-title">Query Parameters</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Type</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>$filter</code></td>
+                <td>string</td>
+                <td>
+                  OData filter expression (e.g.,
+                  <code>year(Date) eq 2025</code>)
+                </td>
+              </tr>
+              <tr>
+                <td><code>$top</code></td>
+                <td>integer</td>
+                <td>Limit number of records</td>
+              </tr>
+              <tr>
+                <td><code>$skip</code></td>
+                <td>integer</td>
+                <td>Skip number of records</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="section-title">Example Request</div>
+          <pre>GET /pws/getHolidays?$top=5&$filter=year(Date) eq 2025</pre>
+        </div>
+      </div>
+
+      <!-- POST /pws/addHoliday -->
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="method post">POST</span>
+          <span class="path">/pws/addHoliday</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="description">Create a new holiday entry in the calendar.</p>
+
+          <div class="section-title">Request Body (JSON)</div>
+          <pre>
+{
+  "name": "Independence Day",
+  "date": "2025-08-17",
+  "calendarId": "791b..."
+}</pre
+          >
+
+          <div class="section-title">Response (201 Created)</div>
+          <pre>
+{
+  "id": "uuid-string",
+  "name": "Independence Day",
+  "date": "2025-08-17",
+  "calendarId": "791b...",
+  "status": "Active"
+}</pre
+          >
+        </div>
+      </div>
+
+      <!-- DELETE /pws/deleteHoliday/:id -->
+      <div class="endpoint-card">
+        <div class="endpoint-header">
+          <span class="method delete">DELETE</span>
+          <span class="path">/pws/deleteHoliday/:id</span>
+        </div>
+        <div class="endpoint-body">
+          <p class="description">Remove a holiday by its unique identifier.</p>
+
+          <div class="section-title">Path Parameters</div>
+          <table>
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Type</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>id</code></td>
+                <td>string (UUID)</td>
+                <td>The unique ID of the holiday to delete</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="section-title">Example Request</div>
+          <pre>
+DELETE /pws/deleteHoliday/123e4567-e89b-12d3-a456-426614174000</pre
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">&copy; 2025 Jibble API Wrapper Service</div>
+  </body>
+</html>
